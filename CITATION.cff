@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article and the survey datasets."
+title: "Assistant or author? Bangladeshi students' use of ChatGPT in a two-wave, 111-country comparison — analysis code"
+authors:
+  - family-names: "Alam"
+    given-names: "Siyam Ul"
+    affiliation: "Department of Educational Technology and Engineering, University of Frontier Technology, Bangladesh"
+  - family-names: "Ferdushie"
+    given-names: "Zannatul"
+    affiliation: "Department of Educational Technology and Engineering, University of Frontier Technology, Bangladesh"
+  - family-names: "Nayem"
+    given-names: "Syeda Zakia"
+    affiliation: "Department of Educational Technology and Engineering, University of Frontier Technology, Bangladesh"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-17"

@@ -1,0 +1,43 @@
+% Analytical framework. Numbers come from numbers.tex.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  col/.style={draw, rounded corners=2pt, align=left, inner sep=4pt, text width=#1, anchor=north},
+  head/.style={font=\footnotesize\bfseries, align=center},
+  arr/.style={-{Stealth[length=5pt]}, very thick, gray!70!black}]
+
+\node[col=3.3cm] (data) at (0,0) {\parbox[t][4.6cm][t]{\linewidth}{\raggedright
+  \textbf{Public survey}, 2024--2025\\[2pt]
+  $\bullet$ \NUsers{} ChatGPT users in 111 countries\\
+  $\bullet$ Bangladesh ($n$ = \NBD) vs elsewhere\\
+  $\bullet$ World Bank income groups\\[3pt]
+  \textbf{Covariates}: field, level, gender, age, mode\\[3pt]
+  \textbf{Outcomes}: perceived learning and skill gains (self-report)\\[3pt]
+  \textbf{Replication}: first wave, 2023--2024 ($n$ = \WoneNUsers{})}};
+
+\node[col=5.4cm] (meas) at (5.23,0) {\parbox[t][4.6cm][t]{\linewidth}{\raggedright
+  \textbf{Use} (12 tasks, frequency)\\
+  Usage tilt = $P - S$: mean of 6 production minus mean of 5 support items\\[3pt]
+  \textbf{Concern} (10 statements, agreement)\\
+  Concern tilt = $R - E$: mean of 3 relational minus mean of 5 epistemic items\\[3pt]
+  \textbf{Why difference scores?} A respondent who adds a constant $a$ to every answer gives $(P + a) - (S + a) = P - S$, so acquiescence cancels within the person.\\[3pt]
+  \textbf{Response style}: mean of all \NLikert{} rating items; share of endpoint answers}};
+
+\node[col=5.8cm] (ana) at (11.71,0) {\parbox[t][4.6cm][t]{\linewidth}{\raggedright
+  \textbf{1}\; Response style; measurement invariance\\
+  \textbf{2}\; Group comparisons of both tilts\\\hspace*{9pt}(Welch $t$, Cohen's $d$)\\
+  \textbf{3}\; Item-level profiles, Holm-corrected\\
+  \textbf{4}\; Robustness to item choice:\\
+  \hspace*{9pt}all \NSplits{} three-versus-three splits;\\
+  \hspace*{9pt}\NSpecs{}-specification curve; leave-one-out\\
+  \textbf{5}\; Income-group comparisons\\
+  \textbf{6}\; Demographic and country-level (multilevel) checks\\
+  \textbf{7}\; What a conventional analysis would conclude\\
+  \textbf{8}\; Associations with perceived learning gains\\
+  \textbf{9}\; Replication in the 2023--2024 wave}};
+
+\node[head, above=2pt of data] {Data and sample};
+\node[head, above=2pt of meas] {Measures};
+\node[head, above=2pt of ana] {Analyses};
+\draw[arr] ([yshift=-2.2cm]data.north east) -- ([yshift=-2.2cm]meas.north west);
+\draw[arr] ([yshift=-2.2cm]meas.north east) -- ([yshift=-2.2cm]ana.north west);
+\end{tikzpicture}
