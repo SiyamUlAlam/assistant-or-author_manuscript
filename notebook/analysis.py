@@ -202,6 +202,22 @@ for nm, cols in [("prod", PRODUCTION), ("supp", SUPPORT), ("rel", RELATIONAL), (
     N[f"alpha_{nm}_bd"], N[f"alpha_{nm}_gl"] = alpha(A, cols), alpha(B, cols)
     print(f"alpha {nm}: {FOCUS} {N[f'alpha_{nm}_bd']:.3f}  Global {N[f'alpha_{nm}_gl']:.3f}")
 
+# Reliability of the two tilts as individual difference scores. Because the two
+# component scales are positively correlated, a difference score can be far less
+# reliable than either component. Low reliability does not bias group means, and it
+# makes d conservative (error inflates the SD), but it attenuates correlations.
+def diff_reliability(d, a_cols, b_cols):
+    x = d[a_cols + b_cols].dropna()
+    a, b = x[a_cols].mean(axis=1), x[b_cols].mean(axis=1)
+    ra, rb, r = alpha(x, a_cols), alpha(x, b_cols), np.corrcoef(a, b)[0, 1]
+    sa, sb = a.std(ddof=1), b.std(ddof=1)
+    return (sa**2 * ra + sb**2 * rb - 2 * r * sa * sb) / (sa**2 + sb**2 - 2 * r * sa * sb), r
+for nm, (ac, bc) in [("ut", (PRODUCTION, SUPPORT)), ("ct", (RELATIONAL, EPISTEMIC))]:
+    for g, d_ in [("bd", A), ("gl", B)]:
+        N[f"{nm}_rel_{g}"], N[f"{nm}_rcomp_{g}"] = diff_reliability(d_, ac, bc)
+    print(f"{nm}: component r {N[f'{nm}_rcomp_bd']:.2f}/{N[f'{nm}_rcomp_gl']:.2f}; "
+          f"difference-score reliability {N[f'{nm}_rel_bd']:.2f}/{N[f'{nm}_rel_gl']:.2f}")
+
 
 def kmo_bartlett(X):
     R = np.corrcoef(X.T); n, p = X.shape
@@ -944,7 +960,7 @@ M["CfaNBD"], M["CfaNGL"] = num(N["cfa_n_bd"]), num(N["cfa_n_gl"])
 for tag, mac in [("conf", "Conf"), ("metric", "Metric")]:
     M[f"Inv{mac}Chi"], M[f"Inv{mac}Df"] = f"{N[f'inv_{tag}_chi']:.1f}", str(int(N[f"inv_{tag}_df"]))
     M[f"Inv{mac}Cfi"], M[f"Inv{mac}Rmsea"] = nolead(N[f"inv_{tag}_cfi"], 3), nolead(N[f"inv_{tag}_rmsea"], 3)
-M["InvDCfi"], M["InvDRmsea"] = dec(N["inv_dcfi"], 3), dec(N["inv_drmsea"], 3)
+M["InvDCfi"], M["InvDRmsea"] = nolead(N["inv_dcfi"], 3), nolead(N["inv_drmsea"], 3)
 M["InvDChi"], M["InvDDf"], M["InvDP"] = f"{N['inv_dchi']:.1f}", str(int(N["inv_ddf"])), pv(N["inv_dp"])
 
 M["WoneNUsers"], M["WoneNBD"], M["WoneNGlobal"], M["WoneNCountries"] = num(N["w1_n_users"]), num(N["w1_n_bd"]), num(N["w1_n_global"]), num(N["w1_n_countries"])
@@ -959,6 +975,10 @@ M["WoneSpecMin"], M["WoneSpecMax"], M["WoneSpecMed"] = dec(N["w1_spec_min"]), de
 M["WoneSpecPos"], M["WoneSpecBDNeg"], M["WoneKThirty"] = str(N["w1_spec_pos"]), str(N["w1_spec_bdneg"]), str(N["w1_k30"])
 M["WoneCtIncRho"], M["WoneCtIncP"], M["WoneKInc"] = nolead(N["w1_ct_inc_rho"]), pv(N["w1_ct_inc_p"]), str(N["w1_k_inc"])
 M["WtwoTwoInst"], M["WoneTwoInst"] = num(N["w2_two_inst"]), num(N["w1_two_inst"])
+
+for nm, mc in [("ut", "Ut"), ("ct", "Ct")]:
+    for g, gm in [("bd", "BD"), ("gl", "GL")]:
+        M[f"{mc}Rel{gm}"], M[f"{mc}Rcomp{gm}"] = nolead(N[f"{nm}_rel_{g}"]), nolead(N[f"{nm}_rcomp_{g}"])
 
 import re as _re
 with open(f"{OUT}/numbers.tex", "w") as fh:
